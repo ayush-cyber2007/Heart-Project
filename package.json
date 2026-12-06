@@ -1,10 +1,12 @@
 {
   "name": "heart-platform",
   "version": "2.2.0",
-  "description": "HEART — Intimate Venues, Student Plan, Verified Spark Introductions & Ruh AI Companion",
+  "description": "HEART — Intimate Venues, Verified Student Plan, Spark Introductions & Ruh AI Companion",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "check": "node --check server.js",
+    "test": "node --check server.js && python -m unittest tests/test_api.py -v"
   },
   "engines": {
     "node": ">=18.0.0"
