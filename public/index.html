@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120a0d" />
+  <title>HEART — Intimate Venues, Genuine Connections &amp; Empathetic AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="candlelight-bg" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">HEART</div>
+          <div class="brand-sub" data-i18n="brandSub">Intimate Spaces · Real Connections · Empathetic AI</div>
+        </div>
+      </div>
+
+      <nav class="portal-switcher" aria-label="Primary Portals">
+        <button class="portal-btn active" data-portal="user" type="button" data-i18n="navExplore">Explore</button>
+        <button class="portal-btn" data-portal="cafe" type="button">
+          <span data-i18n="navPartner">Venue Desk</span>
+          <span class="badge-count" id="nav-cafe-pending">0</span>
+        </button>
+        <button class="portal-btn" data-portal="admin" type="button" data-i18n="navAdmin">Master Control</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-ghost btn-sm" id="comfort-mode-btn" type="button" aria-pressed="false" title="Toggle larger text & high-contrast easy view">
+          <span data-i18n="comfortBtn">A+ Easy View</span>
+        </button>
+        <button class="btn-soft btn-sm" id="open-share-btn" type="button" title="Get localhost & partner share link">
+          <span data-i18n="shareBtn">Share</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language Preference">
+          <button class="lang-btn active" data-site-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-site-lang="hinglish" type="button">Hinglish</button>
+        </div>
+        <div id="auth-header-area">
+          <button class="btn-primary btn-sm" id="open-auth-btn" type="button" data-i18n="signInBtn">Sign In / Join</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <!-- ==================== 1. EXPLORE & USER PORTAL ==================== -->
+    <section id="portal-user" class="portal-view active" aria-label="Explore and User Experience">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <div class="eyebrow" id="places-provider-badge" data-i18n="heroEyebrow">Live Venue Discovery · Students, Adults, Seniors, Singles &amp; Couples</div>
+          <h1>
+            <span data-i18n="heroTitle">Curated tables for real moments,</span>
+            <span class="accent-serif" data-i18n="heroTitleAccent">built around the heart.</span>
+          </h1>
+          <p data-i18n="heroDesc">
+            Search real cafes, dining lounges, and boutique hotels anywhere. Verify your Student ID for automatic savings, save your favorite places, meet verified singles in person, or speak openly with Ruh anytime.
+          </p>
+          <div class="hero-stats-inline">
+            <div class="mini-stat">
+              <span data-i18n="statFeeLabel">Booking Fee</span>
+              <strong id="hero-user-fee">₹29</strong>
+              <small data-i18n="statFeeSub">100% back in Heart Coins</small>
+            </div>
+            <div class="mini-stat">
+              <span data-i18n="statStudentLabel">Student Plan</span>
+              <strong id="hero-student-pct">15% Off</strong>
+              <small data-i18n="statStudentSub">Verified ID card savings</small>
+            </div>
+            <div class="mini-stat">
+              <span data-i18n="statLiveLabel">Live Venues</span>
+              <strong id="hero-venue-count">0</strong>
+              <small data-i18n="statLiveSub">Real-time search</small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="heart-3d-stage" aria-label="Interactive 3D Heart">
+          <canvas id="heart-3d-canvas" aria-label="Interactive 3D beating heart — drag to rotate"></canvas>
+          <div class="heart-3d-caption">Drag to rotate 3D Heart · Multi-Platform Live Discovery</div>
+        </aside>
+      </div>
+
+      <!-- Simple Guided Shortcuts (Easy for Students, Adults & Seniors) -->
+      <div class="guided-grid" aria-label="Quick Actions">
+        <button class="guided-card" data-guide-tab="book" type="button">
+          <strong>Book a Real Table</strong>
+          <span>Cafes, family dinners, birthdays &amp; boutique hotels</span>
+        </button>
+        <button class="guided-card" data-guide-tab="student" type="button">
+          <strong>Verify Student ID</strong>
+          <span>Upload ID card &amp; roll no. to unlock 15% off</span>
+        </button>
+        <button class="guided-card" data-guide-tab="spark" type="button">
+          <strong>Meet Someone Real</strong>
+          <span>Safe verified coffee table introductions</span>
+        </button>
+        <button class="guided-card" data-guide-tab="ai" type="button">
+          <strong>Talk to Ruh AI</strong>
+          <span>Human-like listener for late nights &amp; heartbreak</span>
+        </button>
+      </div>
+
+      <!-- User Sub-Navigation -->
+      <div class="subnav" role="tablist" aria-label="User Sections">
+        <button class="subtab active" data-usertab="book" role="tab" aria-selected="true" type="button" data-i18n="tabSearch">Venues &amp; Favorites</button>
+        <button class="subtab" data-usertab="student" role="tab" aria-selected="false" type="button" data-i18n="tabStudent">Student ID &amp; Plan</button>
+        <button class="subtab" data-usertab="spark" role="tab" aria-selected="false" type="button" data-i18n="tabSpark">Single Meet (Spark)</button>
+        <button class="subtab" data-usertab="ai" role="tab" aria-selected="false" type="button" data-i18n="tabAI">Ruh Companion</button>
+        <button class="subtab" data-usertab="mybookings" role="tab" aria-selected="false" type="button">
+          <span data-i18n="tabBookings">My Reservations</span>
+          <span class="pill-mini" id="user-bookings-count">0</span>
+        </button>
+      </div>
+
+      <!-- SUBTAB 1: REAL SEARCH & FAVORITES -->
+      <div id="usertab-book" class="user-subview active">
+        <form id="live-search-form" class="filter-bar card-panel">
+          <div class="search-main-row">
+            <div class="search-input-wrap">
+              <label for="live-search-input" data-i18n="searchLabel">Search any city, neighborhood, hotel, or cafe</label>
+              <input id="live-search-input" type="text" placeholder="Try any city, street, hotel, or cafe name..." data-i18n-placeholder="searchPlaceholder" />
+            </div>
+            <div class="search-cat-wrap">
+              <label for="live-search-category" data-i18n="searchTypeLabel">Venue Category</label>
+              <select id="live-search-category">
+                <option value="all" data-i18n="typeAll">All (Cafes, Hotels &amp; Dining)</option>
+                <option value="cafe" data-i18n="typeCafe">Cafes &amp; Coffee Houses</option>
+                <option value="hotel" data-i18n="typeHotel">Hotels &amp; Boutique Stays</option>
+                <option value="restaurant" data-i18n="typeRestaurant">Restaurants &amp; Lounges</option>
+              </select>
+            </div>
+            <div class="search-actions-wrap">
+              <button class="btn-soft" id="near-me-btn" type="button" title="Use your live GPS location">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+                </svg>
+                <span data-i18n="nearMeBtn">Near Me</span>
+              </button>
+              <button class="btn-primary" id="live-search-btn" type="submit" data-i18n="searchBtn">Search</button>
+            </div>
+          </div>
+          <div class="search-filter-footer">
+            <button class="chip active" id="view-all-results-btn" type="button">Live Search Results</button>
+            <button class="chip" id="view-favorites-btn" type="button">Saved Favorites (<span id="fav-count-pill">0</span>)</button>
+          </div>
+        </form>
+
+        <div id="search-status-bar" class="search-status-bar" aria-live="polite"></div>
+        <div id="cafe-grid" class="cafe-grid"></div>
+      </div>
+
+      <!-- SUBTAB 2: VERIFIED STUDENT PLAN (ID CARD + ID NUMBER CHECK) -->
+      <div id="usertab-student" class="user-subview">
+        <div class="card-panel student-hero">
+          <div>
+            <div class="eyebrow">Anti-Misuse ID Verification · Open to Students Everywhere</div>
+            <h2 data-i18n="studentHeroTitle">Verified Student Plan</h2>
+            <p data-i18n="studentHeroDesc">
+              Students from any school, college, or university can verify their Student ID number and ID card photo once to unlock automatic savings on every booking.
+            </p>
+          </div>
+          <div class="student-badge-box">
+            <span class="student-pct-big" id="student-plan-pct-big">15% OFF</span>
+            <small id="student-status-label">Verification Required</small>
+          </div>
+        </div>
+
+        <div class="card-panel panel-box">
+          <div class="panel-head">
+            <h3>Submit Student ID Card for Verification</h3>
+            <span class="status-badge status-pending" id="student-verify-badge">Unverified</span>
+          </div>
+          <p class="helper-note" style="margin-bottom:14px;">
+            Only verified Student accounts receive the automatic Student Plan discount at checkout. Your ID photo and details are reviewed securely in Master Control.
+          </p>
+          <form id="student-plan-form" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label for="stu-institution">School / College / University Name *</label>
+                <input id="stu-institution" type="text" placeholder="Enter your institution name..." required />
+              </div>
+              <div>
+                <label for="stu-id-number">Student ID / Roll Number *</label>
+                <input id="stu-id-number" type="text" placeholder="e.g. STU-2026-4108" minlength="4" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="stu-city">Your Current City</label>
+                <input id="stu-city" type="text" placeholder="Any city..." />
+              </div>
+              <div>
+                <label for="stu-id-photo">Upload Student ID Card Photo (JPG/PNG) *</label>
+                <input id="stu-id-photo" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div id="stu-photo-preview-wrap" style="display:none;">
+              <span class="field-label">ID Card Preview</span>
+              <img id="stu-photo-preview" alt="Student ID preview" style="max-height:140px; border-radius:10px; border:1px solid var(--border);" />
+            </div>
+            <div>
+              <button class="btn-primary" type="submit">Submit Student ID for Verification</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: SINGLE MEET (SPARK) -->
+      <div id="usertab-spark" class="user-subview">
+        <div class="spark-banner card-panel">
+          <div>
+            <div class="eyebrow">Verified Real-World Introductions</div>
+            <h2 data-i18n="sparkTitle">Real-Table Introductions</h2>
+            <p data-i18n="sparkDesc">
+              No endless swiping. Connect with opt-in verified members who prefer meeting face-to-face over coffee at a real, safety-rated venue.
+            </p>
+          </div>
+          <div class="spark-filters">
+            <div>
+              <label for="spark-segment-filter" class="sr-only">Filter by member type</label>
+              <select id="spark-segment-filter">
+                <option value="all">All Members</option>
+                <option value="student">Students</option>
+                <option value="single">Singles</option>
+              </select>
+            </div>
+            <div>
+              <label for="spark-intent-filter" class="sr-only">Filter by intent</label>
+              <select id="spark-intent-filter">
+                <option value="all">All Intents</option>
+                <option value="Serious Relationship">Serious Relationship</option>
+                <option value="Coffee & Conversation">Coffee &amp; Conversation</option>
+                <option value="Friendship First">Friendship First</option>
+              </select>
+            </div>
+            <div>
+              <label for="spark-city-filter" class="sr-only">Filter by city</label>
+              <input id="spark-city-filter" type="text" placeholder="Filter city..." />
+            </div>
+            <button class="btn-soft" id="toggle-my-spark-btn" type="button">Manage My Spark Profile</button>
+          </div>
+        </div>
+
+        <div id="my-spark-editor" class="card-panel panel-box" style="display:none; margin-bottom:18px;">
+          <div class="panel-head">
+            <h3>My Opt-In Spark Profile</h3>
+            <button class="btn-ghost btn-sm" id="close-spark-editor" type="button">Close</button>
+          </div>
+          <form id="my-spark-form" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label for="sp-enabled">Profile Visibility</label>
+                <select id="sp-enabled">
+                  <option value="1">Visible — Open to safe coffee meets</option>
+                  <option value="0">Hidden — Private mode</option>
+                </select>
+              </div>
+              <div>
+                <label for="sp-intent">What You Are Looking For</label>
+                <select id="sp-intent">
+                  <option value="Coffee & Conversation">Coffee &amp; Conversation</option>
+                  <option value="Serious Relationship">Serious Relationship</option>
+                  <option value="Friendship First">Friendship First</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="sp-city">City</label>
+                <input id="sp-city" type="text" placeholder="Your city..." />
+              </div>
+              <div>
+                <label for="sp-tags">Interests (comma-separated)</label>
+                <input id="sp-tags" type="text" placeholder="Jazz, Coffee, Books, Travel" />
+              </div>
+            </div>
+            <div>
+              <label for="sp-bio">Short Bio</label>
+              <input id="sp-bio" type="text" placeholder="A warm line or two about yourself..." />
+            </div>
+            <button class="btn-primary btn-sm" type="submit">Save Spark Profile</button>
+          </form>
+        </div>
+
+        <div id="spark-grid" class="spark-grid"></div>
+      </div>
+
+      <!-- SUBTAB 4: RUH AI COMPANION -->
+      <div id="usertab-ai" class="user-subview">
+        <div class="ai-layout">
+          <aside class="ai-sidebar card-panel">
+            <div class="ai-persona-header">
+              <div class="ai-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="aiTitle">Ruh · Heartfelt Companion</h3>
+                <p class="status-live"><span class="pulse-dot"></span> <span id="ai-engine-badge">Persisted Chat Memory</span></p>
+              </div>
+            </div>
+
+            <p style="font-size:0.82rem; color:var(--text-muted);" data-i18n="aiDesc">
+              Whether you are healing from heartbreak, awake late at night, or simply need someone to listen gently without judgment, Ruh remembers your story.
+            </p>
+
+            <div class="ai-section">
+              <span class="field-label">Current Mood</span>
+              <div class="mood-grid" id="ai-mood-grid">
+                <button class="mood-btn active" data-mood="breakup" type="button">Heartbreak</button>
+                <button class="mood-btn" data-mood="lonely" type="button">Late-Night Quiet</button>
+                <button class="mood-btn" data-mood="overthink" type="button">Overthinking</button>
+                <button class="mood-btn" data-mood="hype" type="button">Starting Fresh</button>
+              </div>
+            </div>
+
+            <div class="ai-section">
+              <span class="field-label">Conversation Language</span>
+              <div class="toggle-row" id="ai-lang-toggle">
+                <button class="mini-toggle active" data-lang="en" type="button">English</button>
+                <button class="mini-toggle" data-lang="hinglish" type="button">Hinglish</button>
+              </div>
+            </div>
+
+            <div class="ai-nudge-card">
+              <strong>Human-First Memory</strong>
+              <p>Ruh remembers your saved name, city, and past messages across sessions. Add a Gemini API key in Master Control for full generative conversations.</p>
+            </div>
+          </aside>
+
+          <div class="ai-chat-panel card-panel">
+            <div class="chat-top">
+              <div>
+                <strong>Conversation with Ruh</strong>
+                <small id="ai-typing-status">Private &amp; saved in your account</small>
+              </div>
+              <div class="chat-quick-prompts">
+                <button class="quick-prompt" data-prompt="They walked away without closure and I don't know how to settle my mind." type="button">"No closure..."</button>
+                <button class="quick-prompt" data-prompt="It's late and I can't sleep, everything feels too quiet." type="button">"Can't sleep"</button>
+                <button class="quick-prompt" data-prompt="I feel ready to step out for a peaceful coffee and reset." type="button">"Ready to reset"</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="ai-chat-messages" aria-live="polite"></div>
+
+            <form class="chat-input-bar" id="ai-chat-form">
+              <label for="ai-chat-input" class="sr-only">Message for Ruh</label>
+              <input id="ai-chat-input" type="text" placeholder="Share whatever is on your mind..." data-i18n-placeholder="aiInputPlaceholder" autocomplete="off" required />
+              <button class="btn-primary" type="submit" data-i18n="aiSendBtn">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 5: MY RESERVATIONS & SAVED PROFILE PREFERENCES -->
+      <div id="usertab-mybookings" class="user-subview">
+        <div class="section-head">
+          <h2 data-i18n="bookingsTitle">My Reservations, Favorites &amp; 5-Pillar Reviews</h2>
+          <p data-i18n="bookingsDesc">Your saved profile, favorites, and Guardian Safety Pins stay synced to your account automatically.</p>
+        </div>
+
+        <div id="saved-profile-card" class="card-panel panel-box" style="margin-bottom:18px; display:none;">
+          <div class="panel-head">
+            <h3>Saved Details &amp; Default Preferences (No Re-typing Needed)</h3>
+          </div>
+          <form id="user-prefs-form" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label for="pref-phone">Mobile / Phone Number</label>
+                <input id="pref-phone" type="text" placeholder="+91 / Phone number" />
+              </div>
+              <div>
+                <label for="pref-city">Default City</label>
+                <input id="pref-city" type="text" placeholder="Your city" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="pref-space">Preferred Table Space</label>
+                <select id="pref-space">
+                  <option value="Lounge">Lounge</option>
+                  <option value="Private Table">Private Table</option>
+                  <option value="Rooftop">Rooftop</option>
+                </select>
+              </div>
+              <div>
+                <label for="pref-guests">Default Guests</label>
+                <input id="pref-guests" type="number" min="1" max="30" value="2" />
+              </div>
+            </div>
+            <div>
+              <label for="pref-wingman">Default Silent Wingman Note</label>
+              <input id="pref-wingman" type="text" placeholder="Saved note auto-filled on future bookings..." />
+            </div>
+            <div>
+              <button class="btn-soft btn-sm" type="submit">Save My Preferences</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="user-bookings-list" class="bookings-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. VENUE PARTNER PORTAL ==================== -->
+    <section id="portal-cafe" class="portal-view" aria-label="Venue Partner Desk">
+      <div class="portal-banner card-panel">
+        <div class="eyebrow">Hospitality Partner Desk</div>
+        <h1>Cafe &amp; Hotel Reception</h1>
+        <p>
+          Sign in with a Venue Partner account, claim your real cafe or hotel from live search results, manage reservations (Approve / Decline), read Silent Wingman notes, and publish Student Plan perks.
+        </p>
+      </div>
+      <div id="cafe-partner-body"></div>
+    </section>
+
+    <!-- ==================== 3. MASTER ADMIN PORTAL ==================== -->
+    <section id="portal-admin" class="portal-view" aria-label="Master Control">
+      <div class="portal-banner card-panel">
+        <div class="eyebrow">Platform Administration</div>
+        <h1>Master Control, Full Member Directory &amp; Student ID Approvals</h1>
+        <p>
+          View every member's full profile (name, email, mobile number, city, segment), verify Student ID card uploads, configure fees, and manage all reservations.
+        </p>
+      </div>
+      <div id="admin-body"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-dock" aria-label="Mobile Quick Navigation">
+    <button class="dock-btn active" data-mobile-tab="book" type="button">Venues</button>
+    <button class="dock-btn" data-mobile-tab="student" type="button">Student ID</button>
+    <button class="dock-btn" data-mobile-tab="spark" type="button">Spark</button>
+    <button class="dock-btn" data-mobile-tab="ai" type="button">Ruh AI</button>
+    <button class="dock-btn" data-mobile-tab="mybookings" type="button">Saved</button>
+  </nav>
+
+  <!-- SHARE MODAL (LOCALHOST + LAN SHARE FOR PARTNER) -->
+  <div id="share-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" aria-hidden="true">
+    <div class="modal-card card-panel">
+      <button class="modal-close" id="close-share-modal" type="button" aria-label="Close share modal">✕</button>
+      <div class="eyebrow">Share Live HEART Preview</div>
+      <h2 id="share-modal-title">Share with Your Partner or Test on Phone</h2>
+      <div id="share-modal-body" class="form-grid"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" aria-hidden="true">
+    <div class="modal-card card-panel">
+      <button class="modal-close" id="close-auth-modal" type="button" aria-label="Close authentication modal">✕</button>
+      <div class="eyebrow">HEART Account (Saved Automatically)</div>
+      <h2 id="auth-modal-title">Sign In or Create Account</h2>
+      <div class="toggle-row" style="margin:14px 0;">
+        <button class="mini-toggle active" id="tab-login-btn" type="button">Sign In</button>
+        <button class="mini-toggle" id="tab-register-btn" type="button">Create Account</button>
+      </div>
+
+      <form id="login-form" class="form-grid">
+        <div>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" placeholder="name@example.com" required />
+        </div>
+        <div>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+        </div>
+        <button class="btn-primary" type="submit">Sign In</button>
+        <p class="helper-note">
+          Default Master Admin credentials: <code>admin@heart.local</code> / <code>HeartAdmin@123</code> (configurable via <code>.env</code>).
+        </p>
+      </form>
+
+      <form id="register-form" class="form-grid" style="display:none;">
+        <div class="form-row-2">
+          <div>
+            <label for="reg-name">Full Name *</label>
+            <input id="reg-name" type="text" autocomplete="name" placeholder="Your full name" required />
+          </div>
+          <div>
+            <label for="reg-phone">Mobile Number *</label>
+            <input id="reg-phone" type="text" autocomplete="tel" placeholder="+91 / Mobile number" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="reg-role">Account Role</label>
+            <select id="reg-role">
+              <option value="user">Guest / Member</option>
+              <option value="cafe_partner">Cafe / Hotel Partner</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-segment">Who Are You Joining As?</label>
+            <select id="reg-segment">
+              <option value="general">Adult / Family / Celebrations</option>
+              <option value="student">Student (ID Verification Required)</option>
+              <option value="single">Single (Open to Spark)</option>
+              <option value="couple">Couple / Private Moments</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="reg-city">City</label>
+            <input id="reg-city" type="text" placeholder="Your city" />
+          </div>
+          <div>
+            <label for="reg-age">Age</label>
+            <input id="reg-age" type="number" min="16" max="99" value="21" />
+          </div>
+        </div>
+        <div id="reg-student-box" style="display:none; padding:12px; border-radius:12px; background:rgba(216,167,106,0.08); border:1px solid var(--border-warm);">
+          <div style="font-size:0.78rem; color:var(--gold); font-weight:700; margin-bottom:8px;">Student ID Verification (Required for 15% Discount)</div>
+          <div class="form-row-2">
+            <div>
+              <label for="reg-institution">School / College Name</label>
+              <input id="reg-institution" type="text" placeholder="Institution name" />
+            </div>
+            <div>
+              <label for="reg-stu-id">Student ID / Roll No.</label>
+              <input id="reg-stu-id" type="text" placeholder="ID card number" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label for="reg-stu-photo">Upload Student ID Card Photo</label>
+            <input id="reg-stu-photo" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="reg-email">Email *</label>
+            <input id="reg-email" type="email" autocomplete="email" placeholder="name@example.com" required />
+          </div>
+          <div>
+            <label for="reg-password">Password (4+ chars) *</label>
+            <input id="reg-password" type="password" autocomplete="new-password" minlength="4" required />
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">Create Account &amp; Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Reservation Details" aria-hidden="true">
+    <div class="modal-card card-panel">
+      <button class="modal-close" id="close-booking-modal" type="button" aria-label="Close booking modal">✕</button>
+      <div id="booking-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK MODAL -->
+  <div id="feedback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Venue Review" aria-hidden="true">
+    <div class="modal-card card-panel">
+      <button class="modal-close" id="close-feedback-modal" type="button" aria-label="Close review modal">✕</button>
+      <div id="feedback-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/i18n.js" defer></script>
+  <script src="/heart3d.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

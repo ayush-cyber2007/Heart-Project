@@ -1,0 +1,12 @@
+{
+  "name": "heart-platform",
+  "version": "2.2.0",
+  "description": "HEART — Intimate Venues, Student Plan, Verified Spark Introductions & Ruh AI Companion",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

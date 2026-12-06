@@ -1,0 +1,2 @@
+# HEART uses Python 3.11+ standard library only (http.server, sqlite3, urllib, hashlib, secrets).
+# No third-party pip packages are required to run server.py or tests/test_api.py.

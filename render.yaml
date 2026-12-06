@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: heart-platform
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: HEART_ADMIN_EMAIL
+        value: admin@heart.local
+      - key: HEART_ADMIN_PASSWORD
+        generateValue: true

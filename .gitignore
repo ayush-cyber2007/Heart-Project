@@ -1,0 +1,15 @@
+# Environment secrets & local databases
+.env
+heart.db
+heart_store.json
+heart_store.json.tmp
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / OS files
+node_modules/
+.DS_Store
+Thumbs.db
