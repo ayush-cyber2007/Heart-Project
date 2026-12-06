@@ -1,113 +1,148 @@
 <div align="center">
 
-# ♥ HEART
+![HEART — Platform Banner](assets/banner.svg)
 
-**Intimate Venues · Real-World Connections · Empathetic AI**
+<br />
 
-A full-stack, zero-dependency hospitality & connection platform built for **students, singles, couples, families, and senior-friendly everyday use**.
-
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-c9425f?style=flat-square)](#quick-start)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-190E14?style=flat-square&labelColor=11090D&color=C9425F&logo=nodedotjs&logoColor=F8F0EA)](server.js)
+[![Python](https://img.shields.io/badge/Python-3.13%2B-190E14?style=flat-square&labelColor=11090D&color=D8A76A&logo=python&logoColor=F8F0EA)](server.py)
+[![Dependencies](https://img.shields.io/badge/Runtime_Dependencies-Zero-190E14?style=flat-square&labelColor=11090D&color=C9425F)](#installation)
 [![CI](https://github.com/ayush-cyber2007/Heart-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/ayush-cyber2007/Heart-Project/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-d8a76a?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-190E14?style=flat-square&labelColor=11090D&color=D8A76A)](LICENSE)
 
-[Quick Start](#quick-start) · [Architecture](#system-architecture) · [Features](#platform-features) · [API Reference](#api-reference) · [Deployment](#cloud--hotspot-sharing)
+**Live Venue Discovery · Verified Student Plan · Real-Table Connections · Empathetic AI**
+
+[Overview](#overview) · [Architecture](#architecture) · [Screenshots](#application-screenshots) · [Installation](#installation) · [API Reference](#api-documentation)
 
 </div>
 
 ---
 
-## Why HEART?
+## Overview
 
-HEART connects **real local hospitality venues** (*Supply*) with **real human moments** (*Demand*) through one calm, romantic, easy-to-use interface—replacing fake listings, endless swiping, and robotic chat scripts.
+**HEART** is a zero-dependency full-stack hospitality, real-world social meetup, and empathetic AI companion platform designed for **students, singles, couples, families, and senior-friendly everyday use**.
+
+It unifies three synchronized portals—**Explore & Guest Portal**, **Venue Partner Desk**, and **Master Control**—backed by dual Node.js (`server.js`) and Python 3.13 + SQLite (`server.py` / `db.py`) runtime implementations.
+
+---
+
+## Problem Statement
+
+Modern dining, social discovery, and emotional-support apps suffer from three disconnects:
+
+1. **Fragmented local discovery:** Users switch across maps, review sites, and ride apps without occasion-aware reservations or discreet hospitality notes.
+2. **Unverified student discounts:** Platforms either lock discounts to specific colleges or allow unverified claims without ID card validation.
+3. **Impersonal swipe & bot UX:** Endless swiping replaces safe in-person introductions, while generic chatbots feel scripted during late-night emotional distress.
+
+---
+
+## Key Features
+
+- **Interactive 3D Parametric Heart (`public/heart3d.js`):** Real-time faceted 3D heart mesh with candlelight specular lighting, organic heartbeat pulse, orbiting dust motes, drag-to-rotate pointer/touch controls, and 3D depth card tilt.
+- **Multi-Platform Live Venue Search:** Searches real cafes, restaurants, and boutique hotels in any city—or via GPS (**Near Me**)—aggregating **OpenStreetMap**, **Photon**, **Wikimedia GeoSearch**, and optional **Google Places v1** / **Foursquare v3** APIs with direct deep links to **Google Maps**, **Zomato**, **TripAdvisor**, **Booking.com**, and **Uber**.
+- **Anti-Misuse Verified Student Plan:** Requires institution name, Student ID / roll number, and ID card image upload (`POST /api/student/verify`) before unlocking checkout discounts (`15%` default, enforced server-side).
+- **Accessible & Multi-Lingual UI:** Defaults to English with instant **`EN | Hinglish`** switching (`public/i18n.js`), **`A+ Easy View`** large-text comfort mode (`16px` → `19px`), guided 4-card shortcuts, and a responsive mobile bottom dock.
+- **Single Meet (Spark) & Silent Wingman:** Opt-in real member coffee introductions paired with private hospitality cues and unique **Guardian Safety Pins** (`HRT-XXXX`).
+- **Ruh · Heartfelt AI Companion:** Persisted conversation memory with `English` & `Hinglish` modes, optional **Gemini 2.5 Flash** or local **Ollama** integration, and crisis-care guardrails.
+- **Master Control & Venue Partner Desk:** Claim real venues, approve/decline bookings, audit full member details, approve/reject Student ID cards, adjust fees, and export member CSVs.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Vanilla HTML5, CSS3, ES6+ JavaScript, Custom 3D HTML5 Canvas, Responsive CSS Grid |
+| **Primary Runtime** | Node.js 18+ (`server.js` using built-in `http`, `https`, `crypto`, `fs`, `os`) |
+| **Alternative Runtime** | Python 3.13+ (`server.py` + `db.py` with SQLite `heart.db` & `ThreadingHTTPServer`) |
+| **Live Discovery** | OpenStreetMap (Overpass & Nominatim), Photon, Wikimedia GeoSearch, Google Places API v1, Foursquare v3 |
+| **AI Integration** | Google Gemini 2.5 Flash REST API, Local Ollama (`127.0.0.1:11434`), Contextual Memory Engine |
+| **DevOps & CI** | GitHub Actions, Docker & Docker Compose, Render (`render.yaml`) |
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-  U["Users & Students\n(Search · Spark · Ruh AI)"] -->|"Reserve / Verify ID / Review"| S["HEART Core Server\n(server.js / server.py)"]
-  S -->|"Live Venue Discovery"| P["OpenStreetMap · Photon\nWikimedia · Google Places · Foursquare"]
-  S -->|"Persistent Store"| D[("heart_store.json / heart.db")]
-  S -->|"Bookings & Wingman Notes"| V["Venue Partner Desk\n(Approve · Offers · Student Perks)"]
-  S -->|"Full Directory & ID Audit"| A["Master Control Admin\n(Fees · API Keys · CSV Export)"]
+  Client["Web App\n(3D Heart · i18n · Comfort Mode)"] -->|REST + Bearer Auth| API["HEART Server\n(server.js / server.py)"]
+  API -->|"Live Geo / Venue Search"| Places["OpenStreetMap · Photon\nWikimedia · Google · Foursquare"]
+  API -->|"LLM / Memory Chat"| AI["Gemini 2.5 Flash\nOllama / Contextual Engine"]
+  API -->|"Persisted State"| DB[("SQLite heart.db\nor heart_store.json")]
+  API -->|"Partner Queue & Offers"| Partner["Venue Partner Desk"]
+  API -->|"Full Directory & ID Audit"| Admin["Master Control Admin"]
 ```
 
 ---
 
-## Platform Features
+## Application Screenshots
 
-| Module | What It Does |
-| :--- | :--- |
-| **Interactive 3D Heart** | Custom parametric 3D faceted heart mesh (`public/heart3d.js`) with candlelight shading, organic pulse, orbiting motes, and drag-to-rotate touch/mouse support. |
-| **Multi-Platform Live Search** | Real-time venue discovery in any city or via GPS (**Near Me**) using **OpenStreetMap**, **Photon**, **Wikimedia GeoSearch**, and optional **Google Places** / **Foursquare** keys—complete with direct **Google Maps**, **Zomato**, **TripAdvisor**, **Booking.com**, and **Uber** links. |
-| **Verified Student Plan** | Anti-misuse verification requiring **Institution Name**, **Student ID / Roll Number**, and **ID Card Photo Upload** (`POST /api/student/verify`) before unlocking automatic checkout discounts (`15%` default). |
-| **Universal Accessibility** | English default with live **`EN \| Hinglish`** toggle, **`A+ Easy View`** large-text comfort mode (`16px` → `19px`), guided 4-card shortcuts, mobile bottom dock, and keyboard focus rings. |
-| **Single Meet (Spark)** | Opt-in verified member directory for genuine face-to-face coffee introductions at safety-rated venues. |
-| **Ruh · Heartfelt AI** | Human-like conversational companion with persisted chat memory, `English` & `Hinglish` support, optional **Gemini 2.5 Flash** or local **Ollama** integration, and safety guardrails. |
-| **Silent Wingman & 5-Pillar Reviews** | Discreet table cues sent to venue reception, unique **Guardian Safety Pins** (`HRT-XXXX`), and post-visit ratings across **OMG**, **Food**, **Scent**, **Ambience**, and **Safety**. |
-| **Venue Desk & Master Control** | Partner reception workflow (`Approve` / `Decline`, offers, Student Perks) plus full Admin oversight (member name, email, mobile number, Student ID card review, fee controls, and CSV export). |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/heart-hero-3d.png" alt="HEART Hero and Interactive 3D Heart" />
+      <br /><sub><strong>Interactive 3D Heart Hero &amp; Guided Shortcuts</strong></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/heart-live-search.png" alt="HEART Live Multi-Platform Venue Search" />
+      <br /><sub><strong>Live Multi-Platform Venue Discovery &amp; Landmarks</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Project Structure
+## Folder Structure
 
 ```text
 Heart-Project/
 ├── .github/
-│   ├── workflows/ci.yml           # Automated Node syntax & Python API test CI
+│   ├── workflows/ci.yml           # Automated Node syntax & Python integration tests
 │   ├── ISSUE_TEMPLATE/            # Bug report & feature request templates
 │   └── pull_request_template.md
+├── assets/
+│   ├── banner.svg                 # Repository 16:9 header banner
+│   └── screenshots/               # Genuine captured application screenshots
 ├── docs/
-│   └── ARCHITECTURE.md            # Data model & accessibility architecture
+│   └── ARCHITECTURE.md            # Schema, flows & accessibility notes
 ├── public/
-│   ├── index.html                 # Accessible multi-portal SPA shell
-│   ├── styles.css                 # Romantic velvet & candlelight theme + responsive breakpoints
-│   ├── i18n.js                    # English (default) + Hinglish dictionary
-│   ├── heart3d.js                 # 3D Heart canvas engine & 3D card depth tilt
-│   └── app.js                     # Frontend state, auth, live search, AI & Admin UI
+│   ├── index.html                 # Multi-portal accessible HTML shell
+│   ├── styles.css                 # Responsive theme + A+ Easy View comfort mode
+│   ├── i18n.js                    # English (default) & Hinglish localization
+│   ├── heart3d.js                 # Volumetric 3D Heart canvas + card tilt
+│   └── app.js                     # Client state, auth, search, AI & Admin views
 ├── services/
 │   ├── places_service.py          # Multi-platform venue aggregator (Python)
 │   └── ai_service.py              # Gemini / Ollama / contextual companion (Python)
 ├── tests/
-│   └── test_api.py                # End-to-end API & frontend structural test suite
-├── server.js                      # Zero-dependency Node.js server (recommended)
-├── server.py                      # Zero-dependency Python 3.13+ server
-├── db.py                          # SQLite schema, migrations & PBKDF2 hashing
+│   └── test_api.py                # Automated API & frontend structural test suite
+├── server.js                      # Zero-dependency Node.js backend
+├── server.py                      # Zero-dependency Python 3.13+ backend
+├── db.py                          # SQLite schema, migrations & PBKDF2 auth
 ├── Dockerfile & docker-compose.yml
 ├── render.yaml & package.json
 ├── AGENTS.md & CONTRIBUTING.md
-└── run_heart.bat                  # Windows launcher
+└── run_heart.bat
 ```
 
 ---
 
-## Quick Start
+## Installation
 
-### Option 1 — Node.js (Zero npm installs required)
+### Prerequisites
+- **Node.js 18+** (for `server.js`), **or Python 3.13+** (for `server.py`), **or Docker**.
+- Zero third-party `npm` or `pip` packages are required.
+
 ```bash
 git clone https://github.com/ayush-cyber2007/Heart-Project.git
 cd Heart-Project
-node server.js
 ```
-Open **`http://127.0.0.1:8000`** in your browser. On Windows, you can also double-click `run_heart.bat`.
-
-### Option 2 — Python 3.13+ (SQLite backend)
-```bash
-python server.py
-```
-
-### Option 3 — Docker
-```bash
-docker compose up --build
-```
-
-> **Default Master Control Login** (override anytime via `.env`):
-> Email: `admin@heart.local` · Password: `HeartAdmin@123`
 
 ---
 
-## Optional Environment Variables (`.env`)
+## Configuration
 
-Copy `.env.example` to `.env` to unlock cloud APIs (or paste keys directly inside **Master Control**):
+Copy `.env.example` to `.env` if you want to enable optional cloud APIs or customize the admin account:
 
 ```env
 PORT=8000
@@ -121,32 +156,54 @@ HEART_ADMIN_PASSWORD=HeartAdmin@123
 
 ---
 
-## API Reference
+## Usage
 
-| Method & Path | Purpose |
-| :--- | :--- |
-| `GET /api/health` | Server health, active fees, and LAN / Hotspot URLs |
-| `POST /api/auth/register` · `login` | Account registration (with optional Student ID) & Bearer token auth |
-| `GET /api/places/search?q=...` | Live multi-platform search by city, venue, or `lat`/`lng` |
-| `POST /api/student/verify` | Submit institution, Student ID number & ID card photo |
-| `POST /api/user/favorites` | Save/remove favorite venues |
-| `PATCH /api/user/preferences` | Persist phone, city, preferred space, guests & Wingman defaults |
-| `POST /api/bookings` · `GET /mine` | Create reservation (enforcing verified Student discount) |
-| `PATCH /api/bookings/:id/status` | Partner/Admin booking approval (`approved` / `declined`) |
-| `POST /api/reviews` | Submit 5-pillar visit rating (`omg`, `food`, `smell`, `ambi`, `safe`) |
-| `POST /api/ai/chat` · `GET /history` | Persisted conversation with **Ruh** |
-| `GET /api/admin/overview` | Full member directory, Student ID audit, metrics & settings |
+- **Node.js (Recommended):**
+  ```bash
+  node server.js
+  ```
+- **Python + SQLite:**
+  ```bash
+  python server.py
+  ```
+- **Docker:**
+  ```bash
+  docker compose up --build
+  ```
+- **Windows Launcher:** Double-click `run_heart.bat`.
 
----
-
-## Cloud & Hotspot Sharing
-
-* **Same Mobile Hotspot / Wi-Fi (Free):** Connect both devices to the same hotspot/Wi-Fi and open **Share** in the top bar to copy the detected `http://<LAN-IP>:8000` link.
-* **24/7 Cloud Deploy (Free Tier):** Connect this GitHub repository to **Render.com** using the included `render.yaml` or `Dockerfile`.
+Open **`http://127.0.0.1:8000`** in your browser. To share over the same Mobile Hotspot or Wi-Fi, click **Share** in the top bar to copy the detected `http://<LAN-IP>:8000` link.
 
 ---
 
-## Testing & Verification
+## API Documentation
+
+| Method & Endpoint | Auth | Description |
+| :--- | :--- | :--- |
+| `GET /api/health` | Public | Health check, fee settings, and local/LAN share URLs |
+| `POST /api/auth/register` | Public | Register member or venue partner (with optional Student ID) |
+| `POST /api/auth/login` | Public | Authenticate and receive a Bearer session token |
+| `GET /api/places/search` | Public | Live multi-platform venue search by `q` or `lat`/`lng` |
+| `POST /api/student/verify` | Bearer | Upload Student ID number & photo for verification |
+| `POST /api/user/favorites` | Bearer | Toggle saved favorite venues |
+| `PATCH /api/user/preferences` | Bearer | Save phone, city, preferred table space, guests & Wingman note |
+| `POST /api/bookings` | Bearer | Create table reservation (server-enforced Student discount) |
+| `PATCH /api/bookings/:id/status` | Partner/Admin | Approve or decline incoming reservation |
+| `POST /api/reviews` | Bearer | Submit 5-pillar rating for an approved booking |
+| `POST /api/ai/chat` | Bearer | Send message to **Ruh** and persist conversation |
+| `GET /api/admin/overview` | Admin | Full member directory, Student ID queue, metrics & settings |
+
+---
+
+## Security Considerations
+
+- **Password Storage:** Passwords use per-user 16-byte random salts with `PBKDF2-HMAC-SHA256` (`120,000` iterations) and timing-safe verification.
+- **Server-Side Discount Enforcement:** Student discounts are never trusted from client flags; checkout verifies `student_verified === true` on the server.
+- **Secret Hygiene:** `.env`, `heart.db`, and `heart_store.json` are excluded in `.gitignore`. Always set a strong `HEART_ADMIN_PASSWORD` in `.env` before internet deployment.
+
+---
+
+## Testing
 
 ```bash
 node --check server.js
@@ -155,6 +212,27 @@ python -m unittest tests/test_api.py -v
 
 ---
 
-<div align="center">
-Built with care for genuine human connection · <a href="LICENSE">MIT License</a>
-</div>
+## Future Roadmap
+
+- [ ] Real-time WebSocket booking notifications for Venue Desk
+- [ ] Optional PostgreSQL adapter for horizontal cloud scaling
+- [ ] Automated OCR pre-check helper for Student ID uploads
+
+---
+
+## Contributing
+
+Contributions are welcome. Please review [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request using the repository template.
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+---
+
+## Author
+
+**Ayush Agarwal** — B.Tech CSE (Cybersecurity & Forensics)  
+[GitHub](https://github.com/ayush-cyber2007) · [ayushagarwal.gyan@gmail.com](mailto:ayushagarwal.gyan@gmail.com)
