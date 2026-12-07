@@ -134,11 +134,11 @@
       const cy = height * 0.5;
       const fov = 3.2;
 
-      // Soft radial aura behind the 3D heart
+      // Soft warm pearl-rose aura behind the 3D heart on light luxury canvas
       const aura = ctx.createRadialGradient(cx, cy, scale * 0.1, cx, cy, scale * 1.65);
-      aura.addColorStop(0, 'rgba(201, 66, 95, 0.36)');
-      aura.addColorStop(0.55, 'rgba(216, 167, 106, 0.10)');
-      aura.addColorStop(1, 'rgba(17, 9, 13, 0)');
+      aura.addColorStop(0, 'rgba(208, 72, 102, 0.22)');
+      aura.addColorStop(0.55, 'rgba(216, 167, 106, 0.14)');
+      aura.addColorStop(1, 'rgba(247, 233, 228, 0)');
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, width, height);
 
@@ -188,12 +188,12 @@
 
       for (let i = 0; i < drawList.length; i++) {
         const tri = drawList[i];
-        const r = Math.min(255, Math.round(92 + tri.diff * 132 + tri.spec * 95));
-        const g = Math.min(255, Math.round(18 + tri.diff * 46 + tri.spec * 90));
-        const b = Math.min(255, Math.round(38 + tri.diff * 62 + tri.spec * 78));
+        const r = Math.min(255, Math.round(145 + tri.diff * 98 + tri.spec * 65));
+        const g = Math.min(255, Math.round(38 + tri.diff * 54 + tri.spec * 82));
+        const b = Math.min(255, Math.round(68 + tri.diff * 66 + tri.spec * 80));
         ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.strokeStyle = `rgba(255, 214, 196, ${0.06 + tri.spec * 0.25})`;
-        ctx.lineWidth = 0.6;
+        ctx.strokeStyle = `rgba(255, 240, 236, ${0.18 + tri.spec * 0.35})`;
+        ctx.lineWidth = 0.65;
         ctx.beginPath();
         ctx.moveTo(tri.v0.sx, tri.v0.sy);
         ctx.lineTo(tri.v1.sx, tri.v1.sy);
@@ -203,7 +203,7 @@
         ctx.stroke();
       }
 
-      // Orbiting 3D champagne dust motes
+      // Orbiting warm champagne-gold dust motes
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
         const ang = m.angle + (reduceMotion ? 0 : t * m.speed);
@@ -215,8 +215,8 @@
         const persp = fov / (fov - mp.z);
         const sx = cx + mp.x * scale * persp;
         const sy = cy + mp.y * scale * persp;
-        const alpha = Math.max(0.15, Math.min(0.85, 0.45 + mp.z * 0.35));
-        ctx.fillStyle = `rgba(228, 184, 122, ${alpha})`;
+        const alpha = Math.max(0.25, Math.min(0.85, 0.5 + mp.z * 0.3));
+        ctx.fillStyle = `rgba(182, 134, 66, ${alpha})`;
         ctx.beginPath();
         ctx.arc(sx, sy, m.size * persp, 0, Math.PI * 2);
         ctx.fill();

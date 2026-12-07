@@ -1,11 +1,9 @@
 (function () {
   const TOKEN_KEY = 'heart_auth_token';
   const LANG_KEY = 'heart_site_lang';
-  const COMFORT_KEY = 'heart_comfort_mode';
 
   let authToken = localStorage.getItem(TOKEN_KEY) || '';
   let siteLang = localStorage.getItem(LANG_KEY) || 'en';
-  let comfortMode = localStorage.getItem(COMFORT_KEY) === '1';
   let currentUser = null;
   let platformFees = { user_convenience_fee: 29, cafe_commission_pct: 6, student_discount_pct: 15 };
   let networkInfo = { local_url: 'http://127.0.0.1:8000', lan_urls: [] };
@@ -93,19 +91,7 @@
     el.setAttribute('aria-hidden', 'false');
   }
 
-  // ==================== COMFORT MODE & I18N ====================
-  function applyComfortMode(enabled) {
-    comfortMode = Boolean(enabled);
-    localStorage.setItem(COMFORT_KEY, comfortMode ? '1' : '0');
-    document.body.classList.toggle('comfort-mode', comfortMode);
-    const btn = $('#comfort-mode-btn');
-    if (btn) {
-      btn.setAttribute('aria-pressed', comfortMode ? 'true' : 'false');
-      btn.classList.toggle('btn-soft', comfortMode);
-      btn.classList.toggle('btn-ghost', !comfortMode);
-    }
-  }
-
+  // ==================== I18N ====================
   function applyLanguage(lang) {
     siteLang = lang === 'hinglish' ? 'hinglish' : 'en';
     localStorage.setItem(LANG_KEY, siteLang);
@@ -126,12 +112,6 @@
   }
 
   function initHeaderTools() {
-    applyComfortMode(comfortMode);
-    $('#comfort-mode-btn').addEventListener('click', () => {
-      applyComfortMode(!comfortMode);
-      showToast(comfortMode ? 'Easy Large-Text View enabled.' : 'Standard View restored.');
-    });
-
     $$('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.siteLang));
     });

@@ -1,12 +1,10 @@
 // HEART Localization Dictionary (English default + Hinglish optional)
 window.HEART_I18N = {
   en: {
-    brandSub: 'Intimate Spaces · Real Connections · Empathetic AI',
     navExplore: 'Explore',
     navPartner: 'Venue Desk',
     navAdmin: 'Master Control',
     shareBtn: 'Share',
-    comfortBtn: 'A+ Easy View',
     signInBtn: 'Sign In / Join',
     signOutBtn: 'Sign Out',
     heroEyebrow: 'Live Venue Discovery · Students, Adults, Seniors, Singles & Couples',
@@ -45,12 +43,10 @@ window.HEART_I18N = {
     bookingsDesc: 'Your saved profile, favorites, and Guardian Safety Pins stay synced to your account automatically.'
   },
   hinglish: {
-    brandSub: 'Romantic Spaces · Real Connections · Dil Se AI',
     navExplore: 'Explore',
     navPartner: 'Venue Desk',
     navAdmin: 'Master Control',
     shareBtn: 'Share Link',
-    comfortBtn: 'A+ Bada Text',
     signInBtn: 'Login / Join',
     signOutBtn: 'Logout',
     heroEyebrow: 'Live Venue Discovery · Students, Adults, Seniors, Singles & Couples',
